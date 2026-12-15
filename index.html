@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealed Ledger — confidential payroll</title><meta name="description" content="Audit payroll without publishing everyone's salary. Confidential payroll for DAOs on BNB Chain with Zama FHE.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css?v=1"></head><body>
+<header class="top"><a class="brand" href="#"><img src="logo.svg" alt="" width="34" height="34">Sealed Ledger</a>
+<nav><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#boundary">Privacy boundary</a><a class="cta" href="#demo">Run the demo</a></nav></header>
+<main>
+<section class="hero"><p class="kicker">BNB Chain Privacy Hackathon · Zama track</p>
+<h1>Audit payroll without publishing everyone's salary.</h1>
+<p class="lede">Transparent governance, confidential compensation. The DAO approves the budget and the policy. Individual pay stays encrypted — raises, bonuses and cap checks computed on encrypted values with Zama FHE on BNB Smart Chain testnet.</p>
+<div class="row"><a class="btn" href="#demo">Try it — no wallet needed</a><a class="link" href="#how">See what each role can see</a></div>
+<p class="note">Demo encrypts locally in your browser (AES-GCM) so judges can run it instantly. The production contract uses Zama <code>euint64</code> — see <code>contracts/SealedPayroll.sol</code>.</p></section>
+
+<section id="demo" class="panel"><div class="panel-head"><h2>December payroll — Meridian DAO</h2><span id="status" class="stamp">Draft</span></div>
+<div class="roles" role="tablist" aria-label="View as">
+<button data-role="member" class="chip on">DAO member</button><button data-role="admin" class="chip">Payroll admin</button><button data-role="employee" class="chip">Employee</button><button data-role="auditor" class="chip">Auditor (scoped)</button></div>
+<p id="roleNote" class="muted"></p>
+<table><thead><tr><th>Person</th><th>Role</th><th>Salary / month</th><th>Payslip</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="grid">
+<div class="box"><h3>Budget cap check</h3><p class="muted">Approved cap <strong id="cap">$14,000</strong>. The check reveals pass or fail — never the total breakdown.</p><p id="capResult" class="big">Not run yet</p></div>
+<div class="box"><h3>Policy</h3><ul><li>Raise this period: <strong>5%</strong>, applied to encrypted salaries</li><li>Two approvals required</li><li>Auditor access expires in 7 days</li></ul></div>
+</div>
+<div class="row actions"><button id="raise" class="btn">Apply 5% raise (encrypted)</button><button id="check" class="btn ghost">Run cap check</button><button id="approve" class="btn ghost">Approve payroll</button><button id="export" class="btn ghost">Export audit log</button></div>
+<h3>Audit log</h3><ol id="log" class="log"></ol></section>
+
+<section id="how"><h2>What each role sees</h2><div class="cols">
+<div><h3>DAO member</h3><p>Policy, cap, approval status. No salaries, no total breakdown.</p></div>
+<div><h3>Payroll admin</h3><p>Encrypted entries and pass/fail checks. Decryption is scoped, not blanket.</p></div>
+<div><h3>Employee</h3><p>Only their own payslip, decrypted with their key.</p></div>
+<div><h3>Auditor</h3><p>Time-boxed, explicitly scoped access. Every grant is logged.</p></div></div></section>
+
+<section id="boundary" class="panel"><h2>Privacy boundary, honestly</h2>
+<p><strong>Encrypted:</strong> salary amounts, raises, bonuses, individual breakdown.</p>
+<p><strong>Still public:</strong> wallet addresses, transaction timing, that a payroll happened. Settlement must use a confidential token (ERC-7984) or amounts leak at payment time — encrypted records alone do not make transfers private.</p>
+<p><strong>Computed on ciphertext:</strong> 5% raise and budget-cap comparison via Zama FHE (<code>FHE.add</code>, <code>FHE.le</code>) on BSC testnet, chain 97.</p></section>
+</main><footer>Sealed Ledger · Built by Vexor for the BNB Chain Privacy Hackathon · Zama Confidential Onchain Finance track</footer>
+<script src="app.js?v=1"></script></body></html>
