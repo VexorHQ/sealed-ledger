@@ -48,3 +48,4 @@ footer{padding:24px 18px;border-top:1px solid var(--line);color:var(--muted);fon
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px}.cols{grid-template-columns:1fr 1fr}.cols>div{border-bottom:1px solid var(--line)}}
 @media(max-width:620px){.grid,.cols{grid-template-columns:1fr}.box:first-child{border-right:0;border-bottom:1px solid var(--line)}nav a:not(.cta){display:none}.hide{display:none}th:nth-child(2),td:nth-child(2){display:none}.console{padding:18px}.chip{flex:1;padding:11px 6px;font-size:13px}.roles{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.arch{overflow:auto;line-height:1.5;font-size:.92rem}.trust a{color:var(--amber,#f5b942)}body{font-size:17px}

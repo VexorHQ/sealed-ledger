@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEALED_LEDGER — payroll, redacted</title><meta name="description" content="Confidential DAO payroll on BNB Chain. Salaries stay encrypted; governance stays public.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css?v=2"></head><body>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css?v=3"></head><body>
 <div class="statusbar"><span>● BSC TESTNET · CHAIN 97</span><span class="hide">ZAMA FHE / euint64</span><span>SESSION: JUDGE_DEMO</span></div>
 <header class="top"><a class="brand" href="#"><img src="logo.svg" alt="" width="36" height="36"><span>SEALED<span class="amber">_</span>LEDGER</span></a>
 <nav><a href="#demo">[demo]</a><a href="#roles">[roles]</a><a href="#boundary">[boundary]</a><a class="cta" href="#demo">./run_demo</a></nav></header>
@@ -48,9 +48,19 @@ AUDIT_GRANT   SCOPED · 7 DAYS</pre>
 <div><span class="num">03</span><h3>Employee</h3><p>One payslip: their own, with their key. Nothing else opens.</p></div>
 <div><span class="num">04</span><h3>Auditor</h3><p>Time-boxed scoped grant. Every access writes to the log.</p></div></div></section>
 
+<section id="arch" class="console"><h2>&gt; architecture</h2>
+<pre class="arch">EMPLOYEE_KEY ──encrypt──▶ euint64 SALARY ──▶ ZAMA FHE (BSC)
+                                                  │  +5% raise
+                                                  │  cap check
+DAO ──approve cap+policy (public)───────────────▶│
+                                                  ▼
+                              PASS/FAIL bit + sealed payslips
+AUDITOR ──scoped 7d grant──▶ audit.log (every access recorded)</pre>
+<p class="muted">Plaintext never leaves the employee key. Computation happens on ciphertext; only one bit and scoped payslips come out.</p>
+<p class="trust">TRUST: <a href="https://github.com/VexorHQ/sealed-ledger">github</a> · contract contracts/SealedPayroll.sol · threat model in privacy_boundary above · demo local AES-GCM, production Zama FHE</p></section>
 <section id="boundary" class="console boundary"><h2>&gt; privacy_boundary --honest</h2>
 <p><span class="tag enc">ENCRYPTED</span> salary amounts, raises, bonuses, breakdown.</p>
 <p><span class="tag pub">PUBLIC</span> wallet addresses, timing, that payroll happened. Settlement needs a confidential token (ERC-7984) or amounts leak at payment — encrypted records alone do not make transfers private.</p>
 <p><span class="tag cmp">COMPUTED</span> +5% raise and cap comparison on ciphertext via Zama FHE on BSC testnet.</p></section>
 </main><footer>SEALED_LEDGER · Vexor · BNB Chain Privacy Hackathon — Zama Confidential Onchain Finance · <span class="amber">EOF</span></footer>
-<script src="app.js?v=2"></script></body></html>
+<script src="app.js?v=3"></script></body></html>
