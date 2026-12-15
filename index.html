@@ -1,36 +1,56 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sealed Ledger — confidential payroll</title><meta name="description" content="Audit payroll without publishing everyone's salary. Confidential payroll for DAOs on BNB Chain with Zama FHE.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css?v=1"></head><body>
-<header class="top"><a class="brand" href="#"><img src="logo.svg" alt="" width="34" height="34">Sealed Ledger</a>
-<nav><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#boundary">Privacy boundary</a><a class="cta" href="#demo">Run the demo</a></nav></header>
+<title>SEALED_LEDGER — payroll, redacted</title><meta name="description" content="Confidential DAO payroll on BNB Chain. Salaries stay encrypted; governance stays public.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css?v=2"></head><body>
+<div class="statusbar"><span>● BSC TESTNET · CHAIN 97</span><span class="hide">ZAMA FHE / euint64</span><span>SESSION: JUDGE_DEMO</span></div>
+<header class="top"><a class="brand" href="#"><img src="logo.svg" alt="" width="36" height="36"><span>SEALED<span class="amber">_</span>LEDGER</span></a>
+<nav><a href="#demo">[demo]</a><a href="#roles">[roles]</a><a href="#boundary">[boundary]</a><a class="cta" href="#demo">./run_demo</a></nav></header>
 <main>
-<section class="hero"><p class="kicker">BNB Chain Privacy Hackathon · Zama track</p>
-<h1>Audit payroll without publishing everyone's salary.</h1>
-<p class="lede">Transparent governance, confidential compensation. The DAO approves the budget and the policy. Individual pay stays encrypted — raises, bonuses and cap checks computed on encrypted values with Zama FHE on BNB Smart Chain testnet.</p>
-<div class="row"><a class="btn" href="#demo">Try it — no wallet needed</a><a class="link" href="#how">See what each role can see</a></div>
-<p class="note">Demo encrypts locally in your browser (AES-GCM) so judges can run it instantly. The production contract uses Zama <code>euint64</code> — see <code>contracts/SealedPayroll.sol</code>.</p></section>
+<section class="hero">
+<div class="hero-copy"><p class="prompt">$ payroll --confidential --audit</p>
+<h1>Everyone sees<br>the policy.<br><span class="amber">Nobody sees<br>the pay.</span></h1>
+<p class="lede">A DAO approves a budget cap and a 5% raise. The raise and the cap check run on encrypted salaries with Zama FHE. Individual amounts never hit the public ledger.</p>
+<div class="row"><a class="btn" href="#demo">&gt; run the demo</a><a class="link" href="#roles">who sees what ↓</a></div>
+<p class="note">// demo encrypts in your browser (AES-GCM) — no wallet, no key.<br>// production: contracts/SealedPayroll.sol · FHE.add / FHE.le</p></div>
+<aside class="term" aria-label="Redacted ledger preview">
+<div class="term-head"><span>ledger.dec</span><span>READ-ONLY</span></div>
+<pre>PERIOD        2026-12
+ORG           MERIDIAN_DAO
+CAP_APPROVED  $14,000
+POLICY        RAISE +5% · 2 SIGS
+--------------------------------
+AMARA_CHEN    <span class="redact">████████</span>  SEALED
+DIEGO_RAMOS   <span class="redact">████████</span>  SEALED
+PRIYA_NAIR    <span class="redact">████████</span>  SEALED
+--------------------------------
+TOTAL         <span class="redact">████████</span>  HIDDEN
+CAP_CHECK     PASS / FAIL ONLY
+AUDIT_GRANT   SCOPED · 7 DAYS</pre>
+<p class="term-foot">^ this is the whole public record. that is the point.</p></aside>
+</section>
 
-<section id="demo" class="panel"><div class="panel-head"><h2>December payroll — Meridian DAO</h2><span id="status" class="stamp">Draft</span></div>
+<section id="demo" class="console">
+<div class="console-head"><h2>&gt; december_payroll.exe</h2><span id="status" class="stamp">DRAFT</span></div>
+<p class="muted">Switch viewpoint. The table changes; the ciphertext does not.</p>
 <div class="roles" role="tablist" aria-label="View as">
-<button data-role="member" class="chip on">DAO member</button><button data-role="admin" class="chip">Payroll admin</button><button data-role="employee" class="chip">Employee</button><button data-role="auditor" class="chip">Auditor (scoped)</button></div>
-<p id="roleNote" class="muted"></p>
-<table><thead><tr><th>Person</th><th>Role</th><th>Salary / month</th><th>Payslip</th></tr></thead><tbody id="rows"></tbody></table>
+<button data-role="member" class="chip on">01 member</button><button data-role="admin" class="chip">02 admin</button><button data-role="employee" class="chip">03 employee</button><button data-role="auditor" class="chip">04 auditor</button></div>
+<p id="roleNote" class="role-note"></p>
+<div class="tablewrap"><table><thead><tr><th>PERSON</th><th>ROLE</th><th>SALARY / MO</th><th>STATE</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="grid">
-<div class="box"><h3>Budget cap check</h3><p class="muted">Approved cap <strong id="cap">$14,000</strong>. The check reveals pass or fail — never the total breakdown.</p><p id="capResult" class="big">Not run yet</p></div>
-<div class="box"><h3>Policy</h3><ul><li>Raise this period: <strong>5%</strong>, applied to encrypted salaries</li><li>Two approvals required</li><li>Auditor access expires in 7 days</li></ul></div>
+<div class="box"><h3>[ cap_check ]</h3><p class="muted">Approved cap <strong id="cap">$14,000</strong>. Output is one bit: pass or fail. The total is never revealed.</p><p id="capResult" class="big">— not run —</p></div>
+<div class="box"><h3>[ policy.txt ]</h3><ul><li>raise = +5% on ciphertext</li><li>approvals_required = 2</li><li>auditor_grant = 7 days, scoped</li></ul></div>
 </div>
-<div class="row actions"><button id="raise" class="btn">Apply 5% raise (encrypted)</button><button id="check" class="btn ghost">Run cap check</button><button id="approve" class="btn ghost">Approve payroll</button><button id="export" class="btn ghost">Export audit log</button></div>
-<h3>Audit log</h3><ol id="log" class="log"></ol></section>
+<div class="row actions"><button id="raise" class="btn">apply_raise --encrypted</button><button id="check" class="btn ghost">run cap_check</button><button id="approve" class="btn ghost">approve (2 sigs)</button><button id="export" class="btn ghost">export audit.log</button></div>
+<h3 class="loghead">&gt; audit.log</h3><ol id="log" class="log"></ol></section>
 
-<section id="how"><h2>What each role sees</h2><div class="cols">
-<div><h3>DAO member</h3><p>Policy, cap, approval status. No salaries, no total breakdown.</p></div>
-<div><h3>Payroll admin</h3><p>Encrypted entries and pass/fail checks. Decryption is scoped, not blanket.</p></div>
-<div><h3>Employee</h3><p>Only their own payslip, decrypted with their key.</p></div>
-<div><h3>Auditor</h3><p>Time-boxed, explicitly scoped access. Every grant is logged.</p></div></div></section>
+<section id="roles"><h2 class="sec">&gt; access_matrix</h2><div class="cols">
+<div><span class="num">01</span><h3>DAO member</h3><p>Policy, cap, approval status. Salaries are black bars.</p></div>
+<div><span class="num">02</span><h3>Payroll admin</h3><p>Encrypted entries, pass/fail checks. No blanket decryption.</p></div>
+<div><span class="num">03</span><h3>Employee</h3><p>One payslip: their own, with their key. Nothing else opens.</p></div>
+<div><span class="num">04</span><h3>Auditor</h3><p>Time-boxed scoped grant. Every access writes to the log.</p></div></div></section>
 
-<section id="boundary" class="panel"><h2>Privacy boundary, honestly</h2>
-<p><strong>Encrypted:</strong> salary amounts, raises, bonuses, individual breakdown.</p>
-<p><strong>Still public:</strong> wallet addresses, transaction timing, that a payroll happened. Settlement must use a confidential token (ERC-7984) or amounts leak at payment time — encrypted records alone do not make transfers private.</p>
-<p><strong>Computed on ciphertext:</strong> 5% raise and budget-cap comparison via Zama FHE (<code>FHE.add</code>, <code>FHE.le</code>) on BSC testnet, chain 97.</p></section>
-</main><footer>Sealed Ledger · Built by Vexor for the BNB Chain Privacy Hackathon · Zama Confidential Onchain Finance track</footer>
-<script src="app.js?v=1"></script></body></html>
+<section id="boundary" class="console boundary"><h2>&gt; privacy_boundary --honest</h2>
+<p><span class="tag enc">ENCRYPTED</span> salary amounts, raises, bonuses, breakdown.</p>
+<p><span class="tag pub">PUBLIC</span> wallet addresses, timing, that payroll happened. Settlement needs a confidential token (ERC-7984) or amounts leak at payment — encrypted records alone do not make transfers private.</p>
+<p><span class="tag cmp">COMPUTED</span> +5% raise and cap comparison on ciphertext via Zama FHE on BSC testnet.</p></section>
+</main><footer>SEALED_LEDGER · Vexor · BNB Chain Privacy Hackathon — Zama Confidential Onchain Finance · <span class="amber">EOF</span></footer>
+<script src="app.js?v=2"></script></body></html>

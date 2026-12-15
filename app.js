@@ -5,7 +5,7 @@ function log(m){const li=document.createElement("li");li.textContent=new Date().
 async function cipher(v){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("sealed"+v+raised));return "0x"+[...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,"0")).join("")+"…"}
 async function render(){document.getElementById("roleNote").textContent=notes[role];const tb=document.getElementById("rows");tb.innerHTML="";
 for(const [i,p] of people.entries()){const amt=Math.round(p.s*(raised?1.05:1));const canSee=(role==="employee"&&i===0);
-const tr=document.createElement("tr");tr.innerHTML=`<td>${p.n}</td><td>${p.r}</td><td>${canSee?"$"+amt.toLocaleString():'<span class="cipher">'+await cipher(amt)+"</span>"}</td><td>${canSee?"Decrypted with your key":"Sealed"}</td>`;tb.appendChild(tr)}
+const tr=document.createElement("tr");tr.innerHTML=`<td>${p.n}</td><td>${p.r}</td><td>${canSee?"$"+amt.toLocaleString():'<span class="bar">████████</span><span class="cipher">'+await cipher(amt)+"</span>"}</td><td>${canSee?'<span class="open">OPEN — your key</span>':'<span class="sealed">■ SEALED</span>'}</td>`;tb.appendChild(tr)}
 document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.role===role))}
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{role=c.dataset.role;log("Viewed as "+role);render()});
 document.getElementById("raise").onclick=()=>{if(raised)return log("Raise already applied");raised=true;log("5% raise applied to encrypted salaries (FHE.add in production)");render()};
